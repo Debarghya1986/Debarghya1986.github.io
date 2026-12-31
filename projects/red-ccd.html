@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f8faf9">
+<meta name="description" content="A learned spatiotemporal prior for model-based DSC-MRI deconvolution, with nonnegative response recovery, a unique minimizer and guaranteed linear convergence under the stated conditions.">
+<meta name="author" content="Debarghya Nandi">
+<meta property="og:type" content="website"><meta property="og:title" content="Trained Spatiotemporal Regularization for Perfusion MRI Deconvolution — Debarghya Nandi"><meta property="og:description" content="A learned spatiotemporal prior for model-based DSC-MRI deconvolution, with nonnegative response recovery, a unique minimizer and guaranteed linear convergence under the stated conditions.">
+<meta property="og:url" content="https://debarghya1986.github.io/projects/red-ccd.html"><meta property="og:image" content="https://debarghya1986.github.io/assets/images/perfusion_github.png">
+<link rel="canonical" href="https://debarghya1986.github.io/projects/red-ccd.html">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="../assets/css/project.css"><script defer src="../assets/js/site.js"></script>
+<title>Trained Spatiotemporal Regularization for Perfusion MRI Deconvolution · Debarghya Nandi</title></head>
+<body class="project-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="Debarghya Nandi home"><span class="brand-mark">dn<span class="accent-dot">.</span></span><span class="brand-name">Debarghya Nandi</span></a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="../#publications" aria-current="page">Publications</a>
+        <a href="../#research">Research</a>
+        <a href="../#background">Background</a>
+        <a href="../cv.html">CV</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-link github-top" href="https://github.com/Debarghya1986" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.08c-3.13.69-3.79-1.33-3.79-1.33-.51-1.31-1.25-1.66-1.25-1.66-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.65 1.22 3.3.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.51-1.43.11-2.98 0 0 .95-.3 3.09 1.15A10.77 10.77 0 0 1 12 6.83c.96 0 1.92.13 2.82.38 2.14-1.45 3.09-1.15 3.09-1.15.62 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.28-5.15 5.56.4.35.75 1.03.75 2.08v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
+        </a>
+        <button class="theme-button" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle color theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span></button>
+      </div>
+    </div>
+  </header>
+<main id="main" class="wrap project-main">
+<div class="project-breadcrumb"><a href="../#publications">← Selected work</a><span aria-hidden="true">/</span><span>02 · Inverse problems</span></div>
+<section class="project-hero" aria-labelledby="project-title">
+<div class="project-intro"><div class="eyebrow"><span class="eyebrow-line"></span>INVERSE PROBLEMS <span class="eyebrow-sep">/</span> PREPRINT · 2026 / UNDER REVIEW</div>
+<h1 id="project-title">Trained Spatiotemporal Regularization for Perfusion MRI Deconvolution</h1>
+<p class="project-authors"><strong>Debarghya Nandi</strong>, Trishit Mukherjee, Kunal N. Chaudhury</p><p class="project-affiliation">Indian Institute of Science (IISc), Bengaluru</p>
+<p class="project-deck">A learned spatiotemporal prior for model-based DSC-MRI deconvolution, with nonnegative response recovery, a unique minimizer and guaranteed linear convergence under the stated conditions.</p><div class="project-links"><a class="button primary" href="https://arxiv.org/abs/2612.47095" target="_blank" rel="noopener noreferrer">arXiv manuscript <span aria-hidden="true">↗</span></a><a class="button outline" href="https://github.com/Debarghya1986/Perfusion_MRI_ISBI" target="_blank" rel="noopener noreferrer">Public code <span aria-hidden="true">↗</span></a></div></div>
+<figure class="project-hero-art"><img src="../assets/images/perfusion_github.png" alt="Schematic of DSC-MRI measurements, RED-CCD reconstruction and perfusion maps" width="1600" height="900"><figcaption>Conceptual overview of the research method</figcaption></figure>
+</section>
+<nav class="project-nav" aria-label="On this page"><span class="section-kicker">ON THIS PAGE</span><div><a href="#overview">Overview</a><a href="#method">Method & theory</a><a href="#results">Results</a><a href="#generalization">AIF generalization</a><a href="#materials">Resources</a></div></nav>
+<div class="project-article">
+<section class="project-section" id="overview">
+  <div class="section-kicker">01 / THE INVERSE PROBLEM</div>
+  <h2>From measured concentrations to tissue response</h2>
+  <p>Dynamic susceptibility contrast (DSC) MRI estimates cerebral blood flow (CBF), cerebral blood volume (CBV), and mean transit time (MTT). Recovering the tissue impulse response requires deconvolution with the arterial input function (AIF). Small singular values of the temporal convolution operator make this inverse problem ill-conditioned.</p>
+  <div class="equation" role="math" aria-label="At voxel r, c r of t is the convolution of a and h r plus noise. Discretized, c equals A h plus n.">c<sub>r</sub>(t) = ∫<sub>0</sub><sup>t</sup> a(τ)h<sub>r</sub>(t − τ)dτ + n<sub>r</sub>(t)<br><strong>c = Ah + n</strong></div>
+  <p>Here A is constructed from the known AIF, h is the unknown spatiotemporal response, and c contains the observed concentrations. Our approach learns a prior on the response volumes, separately from the forward model, and retains an explicit physical data term in reconstruction.</p>
+  <div class="stat-grid">
+    <div class="stat"><strong>512 / 128 / 120</strong><span>Training / validation / test samples</span></div>
+    <div class="stat"><strong>66 × 77 × 57</strong><span>Spatial and temporal dimensions</span></div>
+    <div class="stat"><strong>3 AIFs</strong><span>Nominal, delayed, broad</span></div>
+  </div>
+</section>
+<section class="project-section" id="method">
+  <div class="section-kicker">02 / TRAINED REGULARIZATION</div>
+  <h2>Learning the prior, retaining the acquisition model</h2>
+  <p>RED-CCD constructs a denoiser whose residual is the scaled gradient of a smooth, strongly convex regularizer. With W a spatiotemporal convolutional operator, ν(σ) a positive diagonal scaling operator, and φ an antiderivative of the trainable spline ψ, the regularizer is</p>
+  <div class="equation" role="math" aria-label="g of h equals the inner product of e and nu inverse squared phi of nu W h, plus tau over two times the squared norm of h.">
+  g(h) = ⟨e, ν(σ)<sup>−2</sup> φ(ν(σ)Wh)⟩ + (τ/2) ‖h‖<sub>2</sub><sup>2</sup><br>
+  ∇g(h) = W<sup>⊤</sup>ν(σ)<sup>−1</sup>ψ(ν(σ)Wh) + τh</div>
+  <div class="detail-grid">
+    <article class="detail-card"><span class="detail-index">01</span><h3>Spatiotemporal filtering</h3><p>Three 3 × 3 × 3 convolutional stages along (x, y, t), with channels 1 → 4 → 8 → 64. The spectral norm of W is constrained to at most 1.</p></article>
+    <article class="detail-card"><span class="detail-index">02</span><h3>Adaptive nonlinearity</h3><p>Trainable continuous piecewise-linear splines with slopes in [0, 1], scaled according to the noise level σ.</p></article>
+    <article class="detail-card"><span class="detail-index">03</span><h3>Controlled curvature</h3><p>A positive quadratic term gives τ-strong convexity; the constrained operator and splines bound the regularizer's smoothness by 1 + τ.</p></article>
+  </div>
+  <div class="equation" role="math" aria-label="The denoiser equals h minus gamma times the gradient of g; gamma equals one over one plus two tau.">
+  D<sub>σ</sub>(h) = h − γ∇g(h), &nbsp; γ = 1/(1 + 2τ)</div>
+  <p>The model is trained by mean-squared error on Gaussian-corrupted response volumes, with noise levels sampled uniformly from [0, 25]/255. The AIF is not needed at the denoiser training stage.</p>
+  <h3>Nonnegative reconstruction with a convergence guarantee</h3>
+  <p>To estimate a physically meaningful tissue response, we solve the nonnegative variational problem</p>
+  <div class="equation" role="math" aria-label="Minimize the half squared norm of A h minus c plus lambda gamma g, subject to h nonnegative.">min<sub>h ≥ 0</sub> &nbsp; ½‖Ah − c‖<sub>2</sub><sup>2</sup> + λγg(h).</div>
+  <p>Projected gradient descent combines the data gradient with the denoising residual at every iteration:</p>
+  <div class="equation" role="math" aria-label="Projected gradient update clips negative values to zero.">h<sub>k+1</sub> = P<sub>+</sub>[h<sub>k</sub> − α(A<sup>⊤</sup>(Ah<sub>k</sub> − c) + λ(h<sub>k</sub> − D<sub>σ</sub>(h<sub>k</sub>)))]</div>
+  <div class="split-note"><div><h3>Unique minimizer &amp; global linear convergence</h3><p>The smooth part of the objective is strongly convex and smooth. Under the specified step-size condition, the gradient step is contractive, and the nonexpansive projection preserves contractivity. This guarantees convergence to the unique minimizer for the constrained denoiser parameterization.</p></div><div class="complexity-pair"><div><span>Strong convexity</span><strong>μ = λγτ</strong></div><div><span>Smoothness</span><strong>L = ‖A‖<sub>2</sub><sup>2</sup> + λγ(1 + τ)</strong></div><small>0 &lt; α ≤ 2/(‖A‖₂² + λ)</small></div></div>
+</section>
+<section class="project-section" id="results">
+  <div class="section-kicker">03 / EXPERIMENTAL EVALUATION</div>
+  <h2>Accurate tissue responses and perfusion maps</h2>
+  <p>Experiments use held-out synthetic DSC-MRI data, equally divided between bi-exponential and pharmacokinetic tissue-response families. The simulated slices contain gray matter, white matter and ischemic regions; Gaussian noise is introduced in the MR-signal domain before conversion to tissue concentrations.</p>
+  <div class="figure-grid">
+    <figure class="figure"><a href="../assets/images/redccd-bm4d.png" target="_blank" rel="noopener"><img src="../assets/images/redccd-bm4d.png" alt="Plots comparing ground truth, RED-CCD and RED-BM4D for both response families" width="762" height="297" loading="lazy"></a><figcaption>Nominal AIF: tissue-response recovery with RED-CCD and RED-BM4D.</figcaption></figure>
+    <figure class="figure"><a href="../assets/images/redccd-frindel.png" target="_blank" rel="noopener"><img src="../assets/images/redccd-frindel.png" alt="Plots comparing ground truth, RED-CCD and Frindel-ST for both response families" width="756" height="297" loading="lazy"></a><figcaption>Nominal AIF: comparison with Frindel-ST. Both panels are from the manuscript.</figcaption></figure>
+  </div>
+  <h3>Quantitative comparison under the nominal AIF</h3>
+  <div class="project-table-wrap"><table class="project-table"><caption>Mean tissue-response NRMSE across held-out test cases (lower is better).</caption><thead><tr><th scope="col">Method</th><th scope="col">Bi-exponential</th><th scope="col">Pharmacokinetic</th></tr></thead><tbody>
+  <tr class="highlight"><th scope="row">RED-CCD (ours)</th><td><strong>0.098</strong></td><td><strong>0.166</strong></td></tr>
+  <tr><th scope="row">RED-TV</th><td>0.135</td><td>0.220</td></tr>
+  <tr><th scope="row">RED-BM4D</th><td>0.174</td><td>0.200</td></tr>
+  <tr><th scope="row">Frindel-ST</th><td>0.115</td><td>0.233</td></tr>
+  <tr><th scope="row">oSVD (20%)</th><td>0.423</td><td>0.345</td></tr>
+  <tr><th scope="row">PINN</th><td>0.373</td><td>0.450</td></tr>
+  </tbody></table></div>
+  <p>Among these reconstruction baselines, RED-CCD has the lowest mean CBF, CBV, MTT and tissue-response errors for both tissue-response families. SPINNED-style is evaluated separately in the AIF generalization study below.</p>
+  <div class="map-split">
+    <figure class="figure map-figure"><a href="../assets/images/redccd-perfusion.png" target="_blank" rel="noopener"><img src="../assets/images/redccd-perfusion.png" alt="Ground truth, RED-CCD and oSVD maps for CBF, CBV and MTT, including absolute relative errors" width="741" height="756" loading="lazy"></a><figcaption>Representative synthetic tissue case. The same color scale is used within each row of the manuscript figure.</figcaption></figure>
+    <div><h3>From responses to hemodynamic parameters</h3><p>CBF is obtained from the peak tissue response, CBV from its temporal integral, and MTT from the ratio of CBV to CBF. RED-CCD more closely recovers the spatial maps than oSVD in this example.</p>
+      <div class="equation map-equation">CBF<sub>r</sub> = 60 max<sub>t</sub> ĥ<sub>r</sub><sup>+</sup>(t)<br>CBV<sub>r</sub> = ∫<sub>0</sub><sup>T</sup> ĥ<sub>r</sub><sup>+</sup>(t)dt<br>MTT<sub>r</sub> = 60 CBV<sub>r</sub>/CBF<sub>r</sub></div>
+      <div class="project-table-wrap"><table class="project-table compact"><caption>RED-CCD mean absolute relative error (%)</caption><thead><tr><th scope="col">Response</th><th scope="col">CBF</th><th scope="col">CBV</th><th scope="col">MTT</th></tr></thead><tbody><tr><th scope="row">Bi-exp.</th><td>6.51</td><td>3.22</td><td>7.93</td></tr><tr><th scope="row">Pharm.</th><td>13.50</td><td>2.82</td><td>17.75</td></tr></tbody></table></div>
+    </div>
+  </div>
+</section>
+<section class="project-section" id="generalization">
+  <div class="section-kicker">04 / AIF GENERALIZATION</div>
+  <h2>Reconstructions across changes in the forward model</h2>
+  <p>Measurements are regenerated with nominal, delayed and broad AIFs, holding ground-truth tissue responses and MR-signal noise realizations fixed. RED-CCD uses the same learned regularizer and hyperparameters across all three tests.</p>
+  <div class="figure-grid">
+    <figure class="figure"><a href="../assets/images/redccd-aif-nominal.png" target="_blank" rel="noopener"><img src="../assets/images/redccd-aif-nominal.png" alt="RED-CCD and SPINNED-style response plots on the nominal AIF" width="762" height="297" loading="lazy"></a><figcaption>Nominal AIF: the end-to-end baseline performs better in mean response NRMSE.</figcaption></figure>
+    <figure class="figure"><a href="../assets/images/redccd-aif-broad.png" target="_blank" rel="noopener"><img src="../assets/images/redccd-aif-broad.png" alt="RED-CCD and SPINNED-style response plots on the broad AIF" width="756" height="297" loading="lazy"></a><figcaption>Broad AIF: stable responses with RED-CCD despite forward-model variation.</figcaption></figure>
+  </div>
+  <div class="project-table-wrap"><table class="project-table"><caption>Tissue-response NRMSE, mean ± standard deviation, across AIFs.</caption><thead><tr><th scope="col">AIF</th><th scope="col">RED-CCD</th><th scope="col">SPINNED-style</th></tr></thead><tbody>
+    <tr><th scope="row">Nominal</th><td>0.132 ± 0.034</td><td><strong>0.092 ± 0.012</strong></td></tr>
+    <tr><th scope="row">Delayed</th><td><strong>0.132 ± 0.034</strong></td><td>0.775 ± 0.055</td></tr>
+    <tr><th scope="row">Broad</th><td><strong>0.158 ± 0.048</strong></td><td>0.579 ± 0.023</td></tr>
+  </tbody></table></div>
+  <p>SPINNED-style achieves lower nominal-AIF response error, but its error increases substantially for delayed and broad inputs. Separating the learned prior from the physical model enables RED-CCD to retain comparable accuracy without retraining or retuning.</p>
+  <p class="project-note"><strong>Scope:</strong> These results are for synthetic DSC-MRI data. Validation on real DSC-MRI data remains future work.</p>
+</section>
+<section class="project-section" id="materials">
+  <div class="section-kicker">05 / RESEARCH MATERIALS</div>
+  <h2>Read the paper and explore the implementation</h2>
+  <p>Debarghya Nandi, Trishit Mukherjee, and Kunal N. Chaudhury. <em>Trained Spatiotemporal Regularization for Perfusion MRI Deconvolution.</em> arXiv:2612.47095 (2026). Preprint, under review.</p>
+  <div class="project-links"><a class="button primary" href="https://arxiv.org/abs/2612.47095" target="_blank" rel="noopener noreferrer">arXiv manuscript ↗</a><a class="button outline" href="https://github.com/Debarghya1986/Perfusion_MRI_ISBI" target="_blank" rel="noopener noreferrer">Public research code ↗</a></div>
+</section></div>
+<div class="project-end"><a class="text-link" href="../#publications">← Back to publications</a><a class="text-link" href="mhca.html">MHCA research →</a></div>
+</main><footer class="site-footer"><div class="wrap footer-inner"><div>© <span data-year>2026</span> Debarghya Nandi <span class="footer-divider">·</span> Made for GitHub Pages</div><div><a href="#main">Back to top ↑</a><span class="footer-divider">·</span><a href="../cv.html">CV</a><span class="footer-divider">·</span><a href="https://github.com/Debarghya1986" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></footer>
+</body></html>

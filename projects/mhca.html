@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f8faf9">
+<meta name="description" content="A structured, multi-head cyclic attention mechanism for data-efficient visual learning, using selected spatial displacements instead of dense token-to-token interactions.">
+<meta name="author" content="Debarghya Nandi">
+<meta property="og:type" content="website"><meta property="og:title" content="Attention over Shifts for Low-Data Vision — Debarghya Nandi"><meta property="og:description" content="A structured, multi-head cyclic attention mechanism for data-efficient visual learning, using selected spatial displacements instead of dense token-to-token interactions.">
+<meta property="og:url" content="https://debarghya1986.github.io/projects/mhca.html"><meta property="og:image" content="https://debarghya1986.github.io/assets/images/mhca_github.png">
+<link rel="canonical" href="https://debarghya1986.github.io/projects/mhca.html">
+<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+<link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="../assets/css/project.css"><script defer src="../assets/js/site.js"></script>
+<title>Attention over Shifts for Low-Data Vision · Debarghya Nandi</title></head>
+<body class="project-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="Debarghya Nandi home"><span class="brand-mark">dn<span class="accent-dot">.</span></span><span class="brand-name">Debarghya Nandi</span></a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="../#publications" aria-current="page">Publications</a>
+        <a href="../#research">Research</a>
+        <a href="../#background">Background</a>
+        <a href="../cv.html">CV</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-link github-top" href="https://github.com/Debarghya1986" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.08c-3.13.69-3.79-1.33-3.79-1.33-.51-1.31-1.25-1.66-1.25-1.66-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.65 1.22 3.3.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.51-1.43.11-2.98 0 0 .95-.3 3.09 1.15A10.77 10.77 0 0 1 12 6.83c.96 0 1.92.13 2.82.38 2.14-1.45 3.09-1.15 3.09-1.15.62 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.28-5.15 5.56.4.35.75 1.03.75 2.08v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
+        </a>
+        <button class="theme-button" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle color theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span></button>
+      </div>
+    </div>
+  </header>
+<main id="main" class="wrap project-main">
+<div class="project-breadcrumb"><a href="../#publications">← Selected work</a><span aria-hidden="true">/</span><span>01 · Computer vision</span></div>
+<section class="project-hero" aria-labelledby="project-title">
+<div class="project-intro"><div class="eyebrow"><span class="eyebrow-line"></span>COMPUTER VISION <span class="eyebrow-sep">/</span> RESEARCH MANUSCRIPT · 2026</div>
+<h1 id="project-title">Attention over Shifts for Low-Data Vision</h1>
+<p class="project-authors"><strong>Debarghya Nandi</strong>, Arghya Sinha, Kunal N. Chaudhury</p><p class="project-affiliation">Indian Institute of Science (IISc), Bengaluru</p>
+<p class="project-deck">A structured, multi-head cyclic attention mechanism for data-efficient visual learning, using selected spatial displacements instead of dense token-to-token interactions.</p><div class="project-links"><a class="button primary" href="#method">Explore the method <span aria-hidden="true">↓</span></a><a class="button outline" href="https://drive.google.com/drive/folders/1O8fOw3bKyjyXhfZn5DVtV3V41nVewApc" target="_blank" rel="noopener noreferrer">Project materials <span aria-hidden="true">↗</span></a></div></div>
+<figure class="project-hero-art"><img src="../assets/images/mhca_github.png" alt="Illustration of image-space interactions, cyclic shift attention and feature aggregation" width="1600" height="900"><figcaption>Conceptual overview of the research method</figcaption></figure>
+</section>
+<nav class="project-nav" aria-label="On this page"><span class="section-kicker">ON THIS PAGE</span><div><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Experimental study</a><a href="#materials">Resources</a></div></nav>
+<div class="project-article">
+<section class="project-section" id="overview">
+  <div class="section-kicker">01 / MOTIVATION</div>
+  <h2>Learning spatial relationships without all-to-all attention</h2>
+  <p>Dense spatial attention can be costly on fine-grained feature maps, since every token interacts with every other token. Multi-Head Cyclic Attention (MHCA) replaces the dense interaction pattern with a structured collection of relative spatial shifts. It retains fine-grained spatial information while letting the model select relevant features adaptively.</p>
+  <div class="detail-grid">
+    <article class="detail-card"><span class="detail-index">01</span><h3>Local structure</h3><p>Convolutional feature extraction preserves the layout of an image or image patch.</p></article>
+    <article class="detail-card"><span class="detail-index">02</span><h3>Longer-range context</h3><p>Selected relative displacements connect spatial locations at different distances.</p></article>
+    <article class="detail-card"><span class="detail-index">03</span><h3>Efficient interactions</h3><p>Only selected query–key comparisons are computed rather than forming a full attention matrix.</p></article>
+  </div>
+</section>
+<section class="project-section" id="method">
+  <div class="section-kicker">02 / APPROACH</div>
+  <h2>Multi-head attention over a set of shifts</h2>
+  <p>Let a feature grid have <em>N</em> spatial locations and <em>C</em> channels. Each head forms query, key and value maps. For a selected displacement δ, the cyclic shift operator T<sub>δ</sub> retrieves features at displaced locations, with wraparound at the grid boundaries. Compatibility is calculated between the query at each location and the shifted keys.</p>
+  <div class="equation" role="math" aria-label="The output at location i is the sum over displacements of the attention weight times the shifted value.">y<sub>i</sub> = ∑<sub>δ ∈ Δ</sub> a<sub>i,δ</sub> [T<sub>δ</sub>V]<sub>i</sub></div>
+  <p>Here Δ is the displacement set and a<sub>i,δ</sub> is the normalized attention weight across candidate shifts. Thus the interaction pattern is structured, but the feature aggregation is content-adaptive. Multiple heads can explore complementary relationships before their outputs are fused.</p>
+  <figure class="shift-demo figure">
+    <div class="shift-visual" aria-hidden="true">
+      <div><div class="demo-title">Query location</div><div class="demo-grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="query-cell"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+      <div class="demo-arrow">→</div>
+      <div><div class="demo-title">Selected displacements</div><div class="demo-grid"><span></span><span></span><span class="shift-cell"></span><span></span><span></span><span></span><span></span><span class="shift-cell"></span><span></span><span></span><span class="shift-cell"></span><span class="shift-cell"></span><span class="query-cell"></span><span class="shift-cell"></span><span class="shift-cell"></span><span></span><span></span><span class="shift-cell"></span><span></span><span></span><span></span><span></span><span class="shift-cell"></span><span></span><span></span></div></div>
+      <div class="demo-arrow">→</div>
+      <div><div class="demo-title">Weighted aggregation</div><div class="demo-grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="aggregate-cell"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+    </div>
+    <figcaption>Conceptual illustration: a single query compares with selected displaced keys, then combines the corresponding values. The displayed offsets are illustrative, not a specific experimental configuration.</figcaption>
+  </figure>
+  <div class="split-note">
+    <div><h3>Interaction complexity</h3><p>For M selected shifts, the interaction cost scales as O(NMC) rather than O(N²C) for dense spatial attention. This describes the attention interactions, excluding projections and other network operations.</p></div>
+    <div class="complexity-pair"><div><span>Dense attention</span><strong>O(N²C)</strong></div><div><span>Shift attention</span><strong>O(NMC)</strong></div><small>M ≪ N in a sparse displacement setting.</small></div>
+  </div>
+</section>
+<section class="project-section" id="results">
+  <div class="section-kicker">03 / EXPERIMENTAL STUDY</div>
+  <h2>Evaluating data efficiency across different vision tasks</h2>
+  <p>The project investigates the same structured attention mechanism across complementary tasks and data regimes, with attention to classification accuracy, spatial prediction, and computational cost.</p>
+  <div class="detail-grid">
+    <article class="detail-card task-card"><div class="task-symbol" aria-hidden="true">▦</div><h3>Natural-image classification</h3><p>Image-level recognition on CIFAR benchmarks, including comparison with compact convolutional and attention-based architectures and varying training-set sizes.</p></article>
+    <article class="detail-card task-card"><div class="task-symbol" aria-hidden="true">▤</div><h3>Hyperspectral classification</h3><p>Prediction from spectral–spatial patches in a low-label regime, investigating the benefit of selected spatial interactions.</p></article>
+    <article class="detail-card task-card"><div class="task-symbol" aria-hidden="true">⌘</div><h3>Retinal vessel segmentation</h3><p>Pixel-level vessel delineation, probing whether contextual feature aggregation can preserve fine vascular structure.</p></article>
+  </div>
+  <p class="project-note">This is an ongoing research manuscript. Detailed experimental materials are available through the project resource link below.</p>
+</section>
+<section class="project-section" id="materials">
+  <div class="section-kicker">04 / RESOURCES</div>
+  <h2>Explore the research materials</h2>
+  <p>Project documents and supporting materials are collected in the existing project folder.</p>
+  <div class="project-links"><a class="button primary" href="https://drive.google.com/drive/folders/1O8fOw3bKyjyXhfZn5DVtV3V41nVewApc" target="_blank" rel="noopener noreferrer">Project materials <span aria-hidden="true">↗</span></a></div>
+  <p class="project-note">Research manuscript · 2026. No conference acceptance is implied.</p>
+</section></div>
+<div class="project-end"><a class="text-link" href="../#publications">← Back to publications</a><a class="text-link" href="red-ccd.html">Perfusion MRI →</a></div>
+</main><footer class="site-footer"><div class="wrap footer-inner"><div>© <span data-year>2026</span> Debarghya Nandi <span class="footer-divider">·</span> Made for GitHub Pages</div><div><a href="#main">Back to top ↑</a><span class="footer-divider">·</span><a href="../cv.html">CV</a><span class="footer-divider">·</span><a href="https://github.com/Debarghya1986" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></footer>
+</body></html>
